@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android" id="cordova-plugin-zeek-barcode" version="1.0.0">
+ <name>Zeek Barcode Scanner</name><license>Apache-2.0</license>
+ <preference name="CAMERA_USAGE_DESCRIPTION" default="Camera access is required to scan barcodes." />
+ <js-module src="www/barcodescanner.js" name="BarcodeScanner"><clobbers target="cordova.plugins.barcodeScanner" /></js-module>
+ <platform name="android">
+  <config-file target="res/xml/config.xml" parent="/*"><feature name="BarcodeScan"><param name="android-package" value="com.zeekgps.cordova.barcode.BarcodeScan" /></feature></config-file>
+  <config-file target="AndroidManifest.xml" parent="/*"><uses-permission android:name="android.permission.CAMERA" /></config-file>
+  <config-file target="AndroidManifest.xml" parent="/manifest/application"><activity android:name="com.zeekgps.cordova.barcode.BarcodeActivity" android:screenOrientation="sensor" android:exported="false" android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" /></config-file>
+  <framework src="androidx.appcompat:appcompat:1.7.1" /><framework src="com.google.zxing:core:3.5.3" />
+  <framework src="src/android/barcode.gradle" custom="true" type="gradleReference" />
+  <source-file src="src/android/BarcodeScan.java" target-dir="src/com/zeekgps/cordova/barcode" /><source-file src="src/android/BarcodeActivity.java" target-dir="src/com/zeekgps/cordova/barcode" />
+ </platform>
+ <platform name="ios">
+  <config-file target="config.xml" parent="/*"><feature name="BarcodeScan"><param name="ios-package" value="BarcodeScan" /></feature></config-file>
+  <edit-config target="*-Info.plist" file="*-Info.plist" mode="merge"><dict><key>NSCameraUsageDescription</key><string>$CAMERA_USAGE_DESCRIPTION</string></dict></edit-config>
+  <header-file src="src/ios/BarcodeScan.h" /><source-file src="src/ios/BarcodeScan.m" framework="true" /><framework src="AVFoundation.framework" /><framework src="AudioToolbox.framework" />
+ </platform>
+</plugin>

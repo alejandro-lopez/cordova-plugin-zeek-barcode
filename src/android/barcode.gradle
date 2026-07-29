@@ -1,0 +1,6 @@
+// Cordova evaluates plugin Gradle fragments after the Android application block.
+// Keep the scanner on the current Android API even when the host's defaults lag.
+android {
+    compileSdkVersion 36
+    defaultConfig { targetSdkVersion 36 }
+}

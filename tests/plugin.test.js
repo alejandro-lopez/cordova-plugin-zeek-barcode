@@ -1,0 +1,5 @@
+const test=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
+const root=path.join(__dirname,'..'), read=p=>fs.readFileSync(path.join(root,p),'utf8');
+test('plugin declares modern platform contract',()=>{const x=read('plugin.xml')+read('src/android/barcode.gradle')+read('README.md');for(const token of ['compileSdkVersion 36','targetSdkVersion 36','androidx.appcompat:appcompat:1.7.1','com.google.zxing:core:3.5.3','IPHONEOS_DEPLOYMENT_TARGET=13.0','NSCameraUsageDescription'])assert.match(x,new RegExp(token));});
+test('Android dependency graph adds no native scanner binary',()=>{for(const f of ['plugin.xml','package.json'])assert.doesNotMatch(read(f),/\.so\b|jniLibs|mlkit|play-services-vision/i);});
+test('native implementations serialize cancellation and all formats',()=>{for(const files of [['src/android/BarcodeScan.java','src/android/BarcodeActivity.java'],['src/ios/BarcodeScan.m']]){const s=files.map(read).join('\n');for(const v of ['text','format','cancelled'])assert.match(s,new RegExp(v));for(const format of ['QR_CODE','CODE_39','CODE_93','CODE_128'])assert.match(s,new RegExp(format));}});
